@@ -22,7 +22,8 @@ body{
 
 .container{
   display:flex;
-  min-height:100vh;
+  height:100vh;
+  overflow:hidden;
 }
 
 .sidebar{
@@ -34,6 +35,14 @@ body{
   display:flex;
   flex-direction:column;
   justify-content:space-between;
+
+  /* Fixed sidebar behavior */
+  position:sticky;
+  top:0;
+  height:100vh;
+  flex-shrink:0;
+  align-self:flex-start;
+  overflow-y:auto;
 }
 
 .sidebar-top{
@@ -117,6 +126,8 @@ body{
 
 .content{
   flex:1;
+  min-width:0;
+  height:100vh;
   overflow-y:auto;
   padding:50px;
 }
@@ -188,17 +199,28 @@ body{
 }
 
 @media(max-width:768px){
+
   .container{
     flex-direction:column;
+    height:auto;
+    min-height:100vh;
+    overflow:visible;
   }
 
   .sidebar{
     width:100%;
     border-right:none;
     border-bottom:1px solid rgba(255,255,255,0.1);
+
+    /* Normal layout on mobile */
+    position:static;
+    height:auto;
+    overflow:visible;
   }
 
   .content{
+    height:auto;
+    overflow:visible;
     padding:25px;
   }
 
